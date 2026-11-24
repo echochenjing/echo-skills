@@ -8,7 +8,7 @@ Open-source AI skills by Echo (陈兜兜). Each skill is a plain-text file: inst
 
 | Skill | 做什么 | What it does |
 | --- | --- | --- |
-| [Echo 新闻拼图 · echo-news-puzzle](skills/echo-news-puzzle/) | 把任何国家的新闻拆成多信源事件拼图：事实、背景、各方说法、多地视角、标题与事实的落差、信源清单 | Turns any news event into a multi-source puzzle: facts, background, each side, regional coverage, headlines vs. the record, sources |
+| [Echo 新闻拼图 · echo-news-puzzle](skills/echo-news-puzzle/) v1.1 | 把任何国家的新闻拆成多信源事件拼图：事实、背景、各方说法、多地视角、标题与事实的落差、信源清单 | Turns any news event into a multi-source puzzle: facts, background, each side, regional coverage, headlines vs. the record, sources |
 
 更多 Skill 陆续上线。More coming.
 

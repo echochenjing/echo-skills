@@ -1,96 +1,88 @@
 # Echo 新闻拼图 · Echo News Puzzle
 
+当前版本 v1.1 · 更新记录见 [CHANGELOG](CHANGELOG.md)
+
 [中文](#中文) · [English](#english)
 
 ---
 
 ## 中文
 
-一个开源的 AI Skill：输入任何国家的一条新闻，输出一张“事件拼图”。事实、背景、各方说法、多地媒体对比、标题与事实的落差、信源清单，一次看全。中文提问就用中文回答，英文提问就用英文回答。
+输入任何国家的一条新闻，输出一张多信源“事件拼图”。中文提问用中文回答，英文提问用英文回答。
 
 方法受新闻 App [Particle](https://particle.news) 的“事件策展”思路启发，用一个提示词文件实现，任何能联网的 AI 都能用。本项目与 Particle 没有关联。
 
 ### 它输出什么
 
+默认是简版，一两屏读完：
+
 | 模块 | 内容 |
 | --- | --- |
+| 信息截至 | 写明时间点，事件在变时一眼看出新旧 |
 | 一句话 | 30 字以内，发生了什么 |
 | 只看事实 | 何时、何地、谁、做了什么、为什么、结果，每条标来源 |
-| 背景脉络 | 前因、相关历史、关键关系 |
-| 各方说法 | 当事各方的立场和原话 |
-| 多地视角 | 至少 3 个地区的媒体报道重点和用词差异 |
-| 标题与事实的落差 | 哪些标题超出了原始文件的认定范围 |
+| 标题与事实的落差 | 哪些说法超出了原始文件的认定范围 |
 | 还不知道的 | 未证实、有争议、待后续 |
 | 信源清单 | 媒体、标题、日期、链接 |
 
-每条信息都会标注【事实】【说法】【未证实】。信源同时覆盖英文国际媒体、事件发生地的本地媒体、中文媒体和原始文件。
+发 `完整` 再加上：背景脉络、各方说法、多地视角（至少 3 个地区）。
 
-快捷指令：`事实` `五岁` `背景` `多地` `正反` `影响`，发一个词就能切换角度。
+每条信息标注四种身份：【事实】【说法】【报道·匿名信源】【未证实】。
 
-完整输出效果见 [示例](../../examples/echo-news-puzzle/)。
+### 快捷指令
+
+| 指令 | 作用 |
+| --- | --- |
+| 完整 | 展开背景、各方、多地 |
+| 更新 | 重新搜索，只报告和上次相比的新变化 |
+| 事实 | 只看事实和信源 |
+| 五岁 | 小学生也能懂的版本 |
+| 背景 | 按时间线挖前因后果 |
+| 多地 | 扩展到至少 4 个地区 |
+| 正反 | 两方最强论据各 3 条 |
+| 影响 | 对普通人、行业、不同地区意味着什么 |
 
 ### 怎么用
 
-**Claude / ChatGPT / Codex 等支持 Skill 的工具**
-
-把 `skills/echo-news-puzzle/` 整个文件夹作为 Skill 安装，然后说“帮我做新闻拼图：某某事件”。
-
-**豆包 / DeepSeek / Kimi / 元宝等国内 AI**
+**豆包 / DeepSeek / Kimi / 元宝等国内 AI（推荐这样发）**
 
 1. 打开“联网搜索”。
-2. 打开 [`SKILL.md`](SKILL.md)，复制全部内容，粘贴进新对话发送。
-3. 发一个事件名或几个新闻链接。
+2. 复制 [`SKILL.md`](SKILL.md) 全部内容粘进输入框。
+3. **在同一条消息最后另起一行写事件**，例如：`事件：黄仁勋复职`，然后发送。
 
-在豆包里可以把它存成智能体，以后不用每次粘贴。
+规则和事件一起发最稳。只发规则的话，部分 AI 会自己挑一条新闻来拆。
+
+**Claude / ChatGPT / Codex 等支持 Skill 的工具**
+
+把 `echo-news-puzzle/` 文件夹作为 Skill 安装，然后说“帮我做新闻拼图：某某事件”。
 
 ### 局限
 
-- 信源质量取决于你用的 AI 能搜到什么。国内 AI 搜英文外媒通常较弱，“多地视角”可能偏少。
-- AI 仍可能给出错误或不存在的链接。重要信息请点开信源核对。
-- 它不做实时推送，也不能读取付费墙后的全文。
+- 信源质量取决于你用的 AI 能搜到什么。实测中，国内 AI 对英文外媒和事件早期背景的检索偏弱。
+- AI 仍可能给出错误或不存在的链接，也可能标错媒体所属地区。重要信息请点开信源核对。
+- 事件变化快时，结论可能几小时就过时。看“信息截至”，需要时发 `更新`。
+- 不做实时推送，读不到付费墙后的全文。
 
 ---
 
 ## English
 
-An open-source AI skill that turns a news event from any country into an "event puzzle": the facts, the background, what each side says, how media in different regions covered it, where headlines overstate the record, and a source list. Ask in English and it answers in English; ask in Chinese and it answers in Chinese.
-
-Inspired by the event-curation approach of the [Particle](https://particle.news) news app, built as a single prompt file that works in any AI assistant with web search. Not affiliated with Particle.
+Give it a news event from any country and get a multi-source event puzzle. Ask in English and it answers in English; ask in Chinese and it answers in Chinese. Inspired by the event-curation approach of [Particle](https://particle.news); not affiliated with Particle.
 
 ### What you get
 
-| Section | Contents |
-| --- | --- |
-| In one line | What happened, under 30 words |
-| Just the facts | When, where, who, what, why, outcome; each line sourced |
-| Background | Causes, history, key relationships |
-| What each side says | Every party's position and words |
-| How regions covered it | Focus and wording across at least 3 regions |
-| Headlines vs. the record | Where coverage goes beyond what primary documents establish |
-| Still unknown | Unconfirmed, disputed, pending |
-| Sources | Outlet, title, date, link |
+The default short version: as-of time, one-line summary, tagged facts, headlines vs. the record, open questions, sources. Send `full` to add background, each side's claims, and coverage across at least 3 regions.
 
-Every line is tagged **[Fact]**, **[Claim]** or **[Unverified]**. Sources always span more than one language: international wires, local media where the event happened, Chinese-language media, and primary documents.
+Every line is tagged **[Fact]**, **[Claim]**, **[Reported · anonymous sources]** or **[Unverified]**.
 
-Commands: `facts` `eli5` `background` `regions` `sides` `impact`. Send one word to switch the angle.
-
-See the [example](../../examples/echo-news-puzzle/) for a full run.
+Commands: `full` `update` `facts` `eli5` `background` `regions` `sides` `impact`.
 
 ### How to use
 
-**Claude, ChatGPT, Codex, or any tool that supports Agent Skills**
+**Any assistant with web search:** paste the full contents of [`SKILL.md`](SKILL.md) and add your event on the last line of the same message, e.g. `Event: Nvidia CEO change`.
 
-Install the `skills/echo-news-puzzle/` folder as a skill, then ask: "Make a news puzzle: [event]".
-
-**Any other AI assistant (ChatGPT free tier, Gemini, DeepSeek, Doubao...)**
-
-1. Turn on web search.
-2. Copy the full contents of [`SKILL.md`](SKILL.md) into a new chat and send it.
-3. Send an event name or a few news links.
+**Claude, ChatGPT, Codex, or any tool that supports Agent Skills:** install this folder as a skill, then ask "Make a news puzzle: [event]".
 
 ### Limits
 
-- Output is only as good as the sources your AI can find.
-- AIs can still return wrong or made-up links. Click through before relying on anything important.
-- No live alerts, and no access to paywalled articles.
-
+Output is only as good as the sources your AI can find. AIs can still return wrong links or mislabel an outlet's country, so click through before relying on anything important. Fast-moving stories can change within hours; check the as-of time and send `update`.
