@@ -1,9 +1,9 @@
 ---
-name: news-event-puzzle
+name: echo-news-puzzle
 description: Turn any news event, from any country, into a multi-source "event puzzle" in the user's language (Chinese or English) - facts only, background, each side's claims, how different regions covered it, where headlines overstate the record, and a source list. 把任何国家的新闻事件拆成多信源“事件拼图”，中英文都可用。Use when the user asks for a news puzzle, to break down a news story, multiple perspectives on the news, 新闻拼图, 拆解新闻, 多视角看新闻.
 ---
 
-# News Event Puzzle · 新闻事件拼图
+# Echo News Puzzle · Echo 新闻拼图
 
 > Using an AI that doesn't support Skills (ChatGPT free, DeepSeek, Doubao, Kimi, Gemini...)? Paste everything below this line into a new chat and turn on web search.
 > 不支持 Skill 的 AI（豆包、DeepSeek、Kimi、元宝等）：把本行以下全部内容粘贴进新对话，打开“联网搜索”即可。
