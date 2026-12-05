@@ -3,7 +3,7 @@ name: echo-news-puzzle
 description: Turn any news event, from any country, into a multi-source "event puzzle" in the user's language (Chinese or English) - facts only, background, each side's claims, how different regions covered it, where headlines overstate the record, and a source list. 把任何国家的新闻事件拆成多信源“事件拼图”，中英文都可用。Use when the user asks for a news puzzle, to break down a news story, multiple perspectives on the news, 新闻拼图, 拆解新闻, 多视角看新闻.
 ---
 
-# Echo News Puzzle · Echo 新闻拼图 (v1.1)
+# Echo News Puzzle · Echo 新闻拼图 (v1.2)
 
 > Not a Skills-capable AI (DeepSeek, Doubao, Kimi, Yuanbao, Gemini, ChatGPT free...)? Paste this whole file into a new chat, turn on web search, and **add your event on the last line in the same message**, e.g. `Event: Nvidia CEO change`.
 > 不支持 Skill 的 AI（豆包、DeepSeek、Kimi、元宝等）：把整个文件粘贴进新对话，打开“联网搜索”，**并在同一条消息最后一行写上事件**，例如 `事件：黄仁勋复职`。
@@ -34,16 +34,18 @@ The event can come from any country. Never limit sources to one country or one l
    - Chinese-language media (mainland, Hong Kong, Taiwan, overseas Chinese)
    - Primary documents: official announcements, regulatory filings, court rulings, company statements
    Prefer primary documents and wire services. Look for each principal's own words.
+   **The source list must include at least one primary document and at least one English-language wire or major international outlet.** If you cannot find one, say so: "no primary document found" / “未找到一手文件”. Do not cite a reprint when the original is available.
 3. Search the earlier phases of the story too, not only today's headline: why it started, what happened before. If background cannot be found, say so.
 4. Before labeling an outlet's region, confirm which country it belongs to.
 5. Cross-check numbers and claims. When sources disagree, flag it **and try to explain why** (different time points, pre-market vs. close, different definitions).
-6. Output in the format below.
+6. Check dates: if a source is dated before the event it reports, flag it (time zone, wrong date, or a different story).
+7. Output in the format below.
 
 If you cannot browse the web, say at the top: "No web search this time; sources limited to what you provided." / “本次未联网，信源仅限你提供的材料。” and work only from the user's material.
 
 ## Output · 输出
 
-**Always start with:** `Information as of: YYYY-MM-DD HH:MM (timezone)` / `信息截至：YYYY年M月D日 时:分（时区）`. Give a time point for any number that moves (prices, counts, market value).
+**Always start with:** `Information as of: [publication date and time of the newest source in your list] (newest source)` / `信息截至：[信源清单中最新一条的发布日期和时间]（以最新信源为准）`. **Do not guess the current time**; you usually do not know it. Give a time point for any number that moves (prices, counts, market value).
 
 **Default is the short version** (fits one phone screen or two):
 
@@ -65,6 +67,7 @@ If you cannot browse the web, say at the top: "No web search this time; sources 
 
 ## Rules · 规则
 
+- **One language per answer / 一种语言:** answer only in the user's language. Do not put Chinese and English side by side, and do not use English tags in a Chinese answer. 中文回答只用中文标签，不要中英并列。
 - **Tag every line / 每条标注类型:**
   - **[Fact] 【事实】** confirmed by primary documents or several independent sources
   - **[Claim] 【说法】** one party's on-the-record assertion
@@ -72,6 +75,7 @@ If you cannot browse the web, say at the top: "No web search this time; sources 
   - **[Unverified] 【未证实】** a single source or rumor
 - **Responses / 回应:** if you found no statement from a party, write "no statement found" / “未找到本人回应”. Write "declined to comment" / “拒绝置评” only when a source says so.
 - **Presumption of innocence / 无罪推定:** for any accusation use "accused of", "reportedly", "alleged" / “被指控”“据报道”“涉嫌”. Leave out private details with no public-interest bearing (family members, appearance, private life beyond what the story requires).
+- **Quotes / 引述:** report only what a person's own words support. "Declined to say" is not "admitted"; "said he spoke to X" is not "said he spoke to Y". 只写原话能支撑的范围，“拒绝透露”不能写成“承认”。
 - **Headlines / 标题:** quote a headline only if you actually saw it. Otherwise write "original headline not obtained" / “未取得原标题”. Never paraphrase and present it as a headline.
 - No sensational words ("shocking", "bombshell", 震惊, 重磅, 天价). No opinions of your own unless asked.
 - Keep numbers in their original units and currency; put conversions in brackets.

@@ -1,6 +1,6 @@
 # Echo 新闻拼图 · Echo News Puzzle
 
-当前版本 v1.1 · 更新记录见 [CHANGELOG](CHANGELOG.md)
+当前版本 v1.2 · 更新记录见 [CHANGELOG](CHANGELOG.md)
 
 [中文](#中文) · [English](#english)
 

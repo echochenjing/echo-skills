@@ -1,5 +1,23 @@
 # 更新记录 · Changelog
 
+## v1.2 · 2026-12-04
+
+来自 DeepSeek 实测（同一事件“黄仁勋复职”，新建对话两轮）。
+From two fresh DeepSeek runs on the Nvidia CEO story.
+
+**修复 · Fixes**
+
+- “信息截至”时间两次都是 AI 猜的，与实际运行时间差了 4 到 20 小时。现在改为采用信源清单中最新一条的发布时间，不再猜当前时间。
+  The as-of time was guessed both times. It now uses the newest source's publication time.
+- 7 个信源全是中文转载，没有一手文件和英文通讯社。现在要求至少各 1 个，找不到要明说；有原文时不引转载。
+  All sources were Chinese reprints. Now at least one primary document and one English wire or major international outlet are required.
+- 把“拒绝透露是否致电董事会”写成了“承认与董事会成员交谈”。新增引述规则：只写原话能支撑的范围。
+  A "declined to say" was turned into "admitted". New rule: report only what the person's words support.
+- 中文回答里混用英文标签，“一句话”中英并列。现在一次只用一种语言。
+  Mixed-language tags and side-by-side bilingual lines. One language per answer now.
+- 有信源日期早于事件本身，未被发现。现在要求核对并标出。
+  A source dated before the event went unflagged. Dates are now checked.
+
 ## v1.1 · 2026-11-23
 
 来自两次实测：Claude 跑“黄仁勋辞职风波”，DeepSeek 跑同一事件和“美股大涨”。
