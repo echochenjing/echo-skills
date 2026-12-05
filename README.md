@@ -4,7 +4,7 @@
 
 陈兜兜 Echo 开源的 AI Skills 合集，来自 18 年媒体人的日常工作流。每个 Skill 都是一个纯文本文件：Claude、ChatGPT、Codex 可以直接安装；豆包、DeepSeek、Kimi 等其他 AI，把内容粘贴进对话也能用。中英文都可以。
 
-Open-source AI skills by Echo (陈兜兜), built from 18 years of newsroom habits. Each skill is a plain-text file: install it in Claude, ChatGPT or Codex, or paste it into any other AI assistant. Works in Chinese and English.
+Open-source AI skills by Echo Chen, built from 18 years of newsroom habits. Each skill is a plain-text file: install it in Claude, ChatGPT or Codex, or paste it into any other AI assistant. Works in Chinese and English.
 
 ## Skills
 
@@ -33,7 +33,7 @@ Open-source AI skills by Echo (陈兜兜), built from 18 years of newsroom habit
 ## 作者 · Author
 
 陈兜兜 Echo：18 年媒体人，现居硅谷，做中美 AI 生态观察。
-Echo (陈兜兜): 18 years in journalism, now in Silicon Valley, covering the China–US AI ecosystem.
+Echo Chen: 18 years in journalism, now in Silicon Valley, covering the China–US AI ecosystem.
 
 - 小红书 Xiaohongshu: AI星球日记 (EchoinAI) · Echo陈兜兜 (EchoinFutures)
 - 公众号 WeChat: 陈兜兜
