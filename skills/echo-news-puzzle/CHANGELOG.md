@@ -1,5 +1,25 @@
 # 更新记录 · Changelog
 
+## v1.3 · 2026-12-05
+
+来自 ChatGPT 免费版实测（未登录，事件“比特币暴跌”）。
+From a ChatGPT free-tier run (logged out) on the Bitcoin drop.
+
+**修复 · Fixes**
+
+- 结尾自己加了“我的新闻核查结论”。现在明确禁止结论、总结、建议关注等段落，拼图到信源清单为止。
+  It added its own "conclusion" section. Conclusions, summaries and recommendations are now banned unless asked.
+- 把媒体和分析师给出的下跌原因标成【事实】。现在原因一律标【说法】并写明是谁说的，除非一手文件本身写明了原因。
+  Analysts' explanations were tagged as facts. Causes are now claims, with who gives them.
+- 自创了【未确认】标签，还把“没有证据表明……”标成【未证实】。现在只准用四种标签，“没有证据”另有写法。
+  It invented a tag and mis-tagged an absence of evidence. Only the four tags are allowed; absence of evidence has its own wording.
+- “信息截至”写 12 月 4 日，信源清单里却有 12 月 5 日的文章。现在要求两者完全一致。
+  The as-of date did not match the newest source. They must now match.
+- 把英文标题翻译成中文放进书名号，看起来像原标题。现在标题保留原文，译文放在括号里并注明“译”。
+  Translated headlines looked like originals. Headlines now stay in the original language, with a marked translation.
+- 没有给简版，直接输出完整版。现在把“默认只输出五个部分”写成硬规则。
+  It gave the full version by default. The five-section default is now a hard rule.
+
 ## v1.2 · 2026-12-04
 
 来自 DeepSeek 实测（同一事件“黄仁勋复职”，新建对话两轮）。

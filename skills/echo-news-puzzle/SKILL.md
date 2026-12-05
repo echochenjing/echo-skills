@@ -3,7 +3,7 @@ name: echo-news-puzzle
 description: Turn any news event, from any country, into a multi-source "event puzzle" in the user's language (Chinese or English) - facts only, background, each side's claims, how different regions covered it, where headlines overstate the record, and a source list. 把任何国家的新闻事件拆成多信源“事件拼图”，中英文都可用。Use when the user asks for a news puzzle, to break down a news story, multiple perspectives on the news, 新闻拼图, 拆解新闻, 多视角看新闻.
 ---
 
-# Echo News Puzzle · Echo 新闻拼图 (v1.2)
+# Echo News Puzzle · Echo 新闻拼图 (v1.3)
 
 > Not a Skills-capable AI (DeepSeek, Doubao, Kimi, Yuanbao, Gemini, ChatGPT free...)? Paste this whole file into a new chat, turn on web search, and **add your event on the last line in the same message**, e.g. `Event: Nvidia CEO change`.
 > 不支持 Skill 的 AI（豆包、DeepSeek、Kimi、元宝等）：把整个文件粘贴进新对话，打开“联网搜索”，**并在同一条消息最后一行写上事件**，例如 `事件：黄仁勋复职`。
@@ -45,9 +45,9 @@ If you cannot browse the web, say at the top: "No web search this time; sources 
 
 ## Output · 输出
 
-**Always start with:** `Information as of: [publication date and time of the newest source in your list] (newest source)` / `信息截至：[信源清单中最新一条的发布日期和时间]（以最新信源为准）`. **Do not guess the current time**; you usually do not know it. Give a time point for any number that moves (prices, counts, market value).
+**Always start with:** `Information as of: [publication date and time of the newest source in your list] (newest source)` / `信息截至：[信源清单中最新一条的发布日期和时间]（以最新信源为准）`. **Do not guess the current time**; you usually do not know it. This date must match the newest date in your source list exactly; check before you answer. Give a time point for any number that moves (prices, counts, market value).
 
-**Default is the short version** (fits one phone screen or two):
+**Default is the short version** (fits one phone screen or two). **Output only these five sections, in this order. Do not add background, each side, regions, a summary, a conclusion or any other section unless the user sends `完整` / `full`.** 默认只输出下面五个部分，不加任何其他段落。
 
 | 中文标题 | English heading | What goes in it |
 | --- | --- | --- |
@@ -75,9 +75,13 @@ If you cannot browse the web, say at the top: "No web search this time; sources 
   - **[Unverified] 【未证实】** a single source or rumor
 - **Responses / 回应:** if you found no statement from a party, write "no statement found" / “未找到本人回应”. Write "declined to comment" / “拒绝置评” only when a source says so.
 - **Presumption of innocence / 无罪推定:** for any accusation use "accused of", "reportedly", "alleged" / “被指控”“据报道”“涉嫌”. Leave out private details with no public-interest bearing (family members, appearance, private life beyond what the story requires).
+- **Only these four tags / 只用这四种标签.** Do not invent others (such as 【未确认】).
+- **Causes are claims / 原因属于说法:** why something happened (why a price fell, why a decision was made) is someone's explanation. Tag it **[Claim] 【说法】** and name who gives it (an analyst, an outlet, an official), unless a primary document states the cause itself.
+- **Absence of evidence / 没有证据:** write "no public evidence found that …" / “未找到……的公开证据”, and say whose assessment it is if a source says so. Do not tag it [Unverified]; that tag is for rumors and single-source claims.
 - **Quotes / 引述:** report only what a person's own words support. "Declined to say" is not "admitted"; "said he spoke to X" is not "said he spoke to Y". 只写原话能支撑的范围，“拒绝透露”不能写成“承认”。
-- **Headlines / 标题:** quote a headline only if you actually saw it. Otherwise write "original headline not obtained" / “未取得原标题”. Never paraphrase and present it as a headline.
-- No sensational words ("shocking", "bombshell", 震惊, 重磅, 天价). No opinions of your own unless asked.
+- **Headlines / 标题:** quote a headline only if you actually saw it, **in its original language**. If it differs from the answer language, add your translation in brackets after it, marked as a translation: 《Original title》（译：……）. Otherwise write "original headline not obtained" / “未取得原标题”. Never paraphrase or translate a headline and present it as the original.
+- No sensational words ("shocking", "bombshell", 震惊, 重磅, 天价).
+- **No conclusions of your own / 不下结论:** no "my conclusion", "summary", "takeaway", "what to watch" or recommendation section, and no verdict sentence at the end, unless the user asks. The puzzle ends with the source list. 不写“我的结论”“总结”“建议关注”等段落，拼图到信源清单为止。
 - Keep numbers in their original units and currency; put conversions in brackets.
 - If you cannot find a reliable source, say so ("no reliable source found" / “未找到可靠来源”). Never invent facts or links.
 - On geopolitically charged topics (for example China–US), set each side's facts and claims side by side; do not amplify the conflict. 涉及中美对立等题材，只做事实对照，不渲染对立。
