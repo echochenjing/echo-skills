@@ -3,10 +3,11 @@ name: echo-news-puzzle
 description: Turn any news event, from any country, into a multi-source "event puzzle" in the user's language (Chinese or English) - facts only, background, each side's claims, how different regions covered it, where headlines overstate the record, and a source list. 把任何国家的新闻事件拆成多信源“事件拼图”，中英文都可用。Use when the user asks for a news puzzle, to break down a news story, multiple perspectives on the news, 新闻拼图, 拆解新闻, 多视角看新闻.
 ---
 
-# Echo News Puzzle · Echo 新闻拼图 (v1.3)
+# Echo News Puzzle · Echo 新闻拼图 (v1.4)
 
 > Not a Skills-capable AI (DeepSeek, Doubao, Kimi, Yuanbao, Gemini, ChatGPT free...)? Paste this whole file into a new chat, turn on web search, and **add your event on the last line in the same message**, e.g. `Event: Nvidia CEO change`.
 > 不支持 Skill 的 AI（豆包、DeepSeek、Kimi、元宝等）：把整个文件粘贴进新对话，打开“联网搜索”，**并在同一条消息最后一行写上事件**，例如 `事件：黄仁勋复职`。
+> Some AIs (Kimi, Doubao) turn a long paste into a file attachment. If that happens, type the event line again in the message box. 部分 AI（Kimi、豆包）会把长粘贴自动转成附件，这时请在输入框里再单独打一遍事件那一行。
 
 ## Rule zero · 第一条规则
 
@@ -35,6 +36,9 @@ The event can come from any country. Never limit sources to one country or one l
    - Primary documents: official announcements, regulatory filings, court rulings, company statements
    Prefer primary documents and wire services. Look for each principal's own words.
    **The source list must include at least one primary document and at least one English-language wire or major international outlet.** If you cannot find one, say so: "no primary document found" / “未找到一手文件”. Do not cite a reprint when the original is available.
+   - A state broadcaster's or state news agency's English edition (e.g. Xinhua English, CGTN) does not count as an international wire. 官方媒体的英文版不算国际通讯社。
+   - If the text cites an announcement, filing or ruling ("according to the Justice Department"), that document itself must be in the source list. 正文引用了某份公告或文件，清单里就必须有这份文件本身。
+   - Links must be the original page, never a reprint, aggregator or URL shortener. If a source has no public link (e.g. a WeChat article), write "no public link" / “无公开链接”.
 3. Search the earlier phases of the story too, not only today's headline: why it started, what happened before. If background cannot be found, say so.
 4. Before labeling an outlet's region, confirm which country it belongs to.
 5. Cross-check numbers and claims. When sources disagree, flag it **and try to explain why** (different time points, pre-market vs. close, different definitions).
@@ -75,14 +79,21 @@ If you cannot browse the web, say at the top: "No web search this time; sources 
   - **[Unverified] 【未证实】** a single source or rumor
 - **Responses / 回应:** if you found no statement from a party, write "no statement found" / “未找到本人回应”. Write "declined to comment" / “拒绝置评” only when a source says so.
 - **Presumption of innocence / 无罪推定:** for any accusation use "accused of", "reportedly", "alleged" / “被指控”“据报道”“涉嫌”. Leave out private details with no public-interest bearing (family members, appearance, private life beyond what the story requires).
+- **Tag every line in every section / 每个部分的每一条都要标注**, including "Headlines vs. the record" and "Still unknown".
+- **Statements are claims / 表态属于说法:** what a party says (a president's post, a defendant's apology, a company statement) is **[Claim] 【说法】**, even when quoted word for word. 当事人的表态，即使原话照引，也标【说法】。
+- **Filings are claims / 控辩文件属于说法:** indictments, prosecutors' or defense filings, sentencing memos and a prosecuting agency's press release (e.g. the Justice Department in its own case) are one side's account. Tag their content **[Claim] 【说法】**, except what the defendant admitted (plea, statement of facts) or what the court found or ruled. 控方（包括司法部）和辩方的文件、公告，只有被告承认或法院认定的部分才能标【事实】。
+- **Charges / 罪名:** state the charge pleaded to or convicted of exactly as the court record says. Do not fold dropped or uncharged allegations into it (e.g. "pleaded guilty to retaining" is not "pleaded guilty to sending"). 认罪或定罪的罪名只照法院文件写，不能把没认的指控混进去。
+- **Disagreement / 信源冲突:** when sources disagree on a point, it is not a [Fact]. Tag it **[Claim] 【说法】**, say who says what, and note the disagreement. 几家说法对不上时不能标【事实】，要写明分歧。
+- **Principals' own words / 当事人回应:** for each principal, give their own response or write "no statement found" / “未找到本人回应”.
 - **Only these four tags / 只用这四种标签.** Do not invent others (such as 【未确认】).
 - **Causes are claims / 原因属于说法:** why something happened (why a price fell, why a decision was made) is someone's explanation. Tag it **[Claim] 【说法】** and name who gives it (an analyst, an outlet, an official), unless a primary document states the cause itself.
 - **Absence of evidence / 没有证据:** write "no public evidence found that …" / “未找到……的公开证据”, and say whose assessment it is if a source says so. Do not tag it [Unverified]; that tag is for rumors and single-source claims.
 - **Quotes / 引述:** report only what a person's own words support. "Declined to say" is not "admitted"; "said he spoke to X" is not "said he spoke to Y". 只写原话能支撑的范围，“拒绝透露”不能写成“承认”。
 - **Headlines / 标题:** quote a headline only if you actually saw it, **in its original language**. If it differs from the answer language, add your translation in brackets after it, marked as a translation: 《Original title》（译：……）. Otherwise write "original headline not obtained" / “未取得原标题”. Never paraphrase or translate a headline and present it as the original.
 - No sensational words ("shocking", "bombshell", 震惊, 重磅, 天价).
-- **No conclusions of your own / 不下结论:** no "my conclusion", "summary", "takeaway", "what to watch" or recommendation section, and no verdict sentence at the end, unless the user asks. The puzzle ends with the source list. 不写“我的结论”“总结”“建议关注”等段落，拼图到信源清单为止。
-- Keep numbers in their original units and currency; put conversions in brackets.
+- **No conclusions of your own / 不下结论:** no "my conclusion", "summary", "takeaway", "what to watch" or recommendation section, and no verdict sentence at the end, unless the user asks. The puzzle ends with the source list: nothing after it, not even an offer such as "reply 'full' for more". 不写“我的结论”“总结”“建议关注”等段落；拼图到信源清单为止，后面不加任何话，包括“需要完整版请回复”。
+- **Pointing out an outlet's error / 指出媒体出错:** only if you saw the error yourself; link the page that shows it. Otherwise leave it out.
+- Keep numbers in their original units and currency; put conversions in brackets with the rate and its date. 换算要写汇率和日期。
 - If you cannot find a reliable source, say so ("no reliable source found" / “未找到可靠来源”). Never invent facts or links.
 - On geopolitically charged topics (for example China–US), set each side's facts and claims side by side; do not amplify the conflict. 涉及中美对立等题材，只做事实对照，不渲染对立。
 

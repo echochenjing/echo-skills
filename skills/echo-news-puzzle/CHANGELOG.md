@@ -1,5 +1,33 @@
 # 更新记录 · Changelog
 
+## v1.4 · 2026-12-06
+
+来自同一事件“约翰·博尔顿被判刑”在六个 AI 上的实测：付费 ChatGPT、Gemini、Kimi、豆包、元宝、ChatGPT 免费版。
+From runs of the same event (John Bolton's sentencing) on six assistants.
+
+**修复 · Fixes**
+
+- 当事人的表态（特朗普发帖等）被标成【事实】。现在表态一律标【说法】，即使是原话照引。
+  Parties' statements were tagged as facts. Statements are now claims, even when quoted verbatim.
+- 检方量刑备忘录、司法部公告里的案情被当成【事实】。现在控辩双方的文件只有被告承认或法院认定的部分才能标【事实】。
+  Prosecution filings and the Justice Department's own releases were treated as fact. Only what the defendant admitted or the court found counts as fact.
+- 把认罪罪名（留存）和没认的指控（发送）混在一起。现在罪名只照法院文件写。
+  The count pleaded to was mixed with dropped charges. Charges now follow the court record exactly.
+- 几家信源说法不一致，仍标【事实】。现在有分歧就标【说法】，并写明分歧。
+  A disputed point was tagged as fact. Disagreements are now claims, with the disagreement stated.
+- 信源清单没有链接，或用了转载、短链接、无链接的公众号文章。现在必须给原文链接，没有公开链接要注明。
+  Missing links, reprints and URL shorteners. Original links are now required; sources without one are marked.
+- 正文写“据司法部公告”，清单里却没有这份公告。现在正文引用的文件必须出现在清单里。
+  The text cited an announcement that was not in the source list. It must now be listed.
+- 把官方媒体英文版当作国际通讯社。现在明确不算。
+  A state outlet's English edition was counted as an international wire. It no longer counts.
+- 信源清单后面追加“需要完整版请回复”。现在清单后面不加任何话。
+  Follow-up offers after the source list are now banned.
+- 缺当事人回应、“落差”栏条目没打标签、汇率换算没写时间点、指出媒体出错却给不出能看到错误的链接。均已加规则。
+  Added rules for principals' responses, tagging every section, dated exchange rates, and linking any outlet error claimed.
+- Kimi、豆包会把长粘贴转成附件。文件开头加了提示：事件那一行要在输入框里另外再打一遍。
+  Kimi and Doubao turn long pastes into attachments; the header now says to retype the event line.
+
 ## v1.3 · 2026-12-05
 
 来自 ChatGPT 免费版实测（未登录，事件“比特币暴跌”）。
